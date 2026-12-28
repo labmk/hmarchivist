@@ -1,0 +1,38 @@
+# Contributing
+
+Thank you for helping. A small, focused pull request is easiest to review.
+
+## What you can do
+
+- **Use it**: run, change, share and sell it under the [MIT licence](LICENSE). Keep the licence text with it.
+- **Report a problem or ask for a feature**: open an issue. Remove names, addresses and keys from logs first.
+- **Send a change**: fork the repository and open a pull request. For a larger change open an issue first.
+- **Report a security problem**: privately, as [SECURITY.md](SECURITY.md) describes, never in an issue.
+
+Only the maintainers merge. The checks of a first pull request start after a maintainer allows them; a pull
+request is merged when they are green and the change fits the project, or closed with the reason. What you
+send is published under the same licence.
+
+## Run the tests
+
+```
+pip install -r requirements.txt -r requirements-dev.txt
+timeout 600 python3 -m pytest -q
+```
+
+Use a virtual environment. The setup and the checks CI runs are in
+[docs/development.md](docs/development.md).
+
+## Rules for every change
+
+- Move `VERSION` by one position (`x.yy.z`: technology, feature, fix) and reset the ones below it.
+- Add one line to `CHANGELOG.md`, in plain words.
+- Change the docs in the same pull request as the code.
+- Use invented data only: no real person, address, account, folder name or document in a test, a
+  fixture, a screenshot or an issue. `tests/fake.py` builds an invented archive.
+- Add a test for behaviour that can break again.
+
+## Translations
+
+One JSON file per language in `hmarchivist/i18n/`; `en.json` is the list of keys. Do not invent a
+key and keep every placeholder. `tests/test_i18n.py` fails on a gap or a lost placeholder.

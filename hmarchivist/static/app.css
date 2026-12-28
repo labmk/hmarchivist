@@ -1,0 +1,309 @@
+/* HMArchive's own layer over tokens.css and primitives.css: the lists, a document, the forms, the board.
+   No inline style anywhere (the CSP allows only this file). */
+.k-a { --tone: var(--tone-a); --tint: var(--tint-a); }
+.k-b { --tone: var(--tone-b); --tint: var(--tint-b); }
+.k-c { --tone: var(--tone-c); --tint: var(--tint-c); }
+.k-d { --tone: var(--tone-d); --tint: var(--tint-d); }
+.k-e { --tone: var(--tone-e); --tint: var(--tint-e); }
+
+.hmc-link { margin: var(--space-2) 0 0; }
+.about { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-4); margin: var(--space-3) 0 0; }
+.about dt { color: var(--text-muted); }
+.about dd { margin: 0; }
+.help ul { padding-left: var(--space-4); }
+.help li { margin: var(--space-1) 0; }
+
+main { max-width: 960px; margin: 0 auto; padding: var(--space-4) max(var(--space-4), var(--safe-r))
+       var(--space-5) max(var(--space-4), var(--safe-l)); }
+h1 { font-size: var(--text-lg); margin: 0; overflow-wrap: anywhere; }
+h2 { font-size: var(--text-md); margin: var(--space-5) 0 var(--space-2); }
+.faint { color: var(--text-faint); font-size: var(--text-sm); }
+.msg { background: var(--bg-sunken); border-radius: var(--radius); padding: var(--space-2) var(--space-3); }
+.alert a { color: var(--danger); font-weight: 600; }
+.empty { color: var(--text-muted); }
+
+.filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
+.filters > * { min-width: 0; }
+.filters input[type=search] { flex: 1 1 100%; }
+.filters select { flex: 1 1 6.5rem; }
+/* `.fill input` names its types (hmkit design/style.md, "A descendant selector on input takes the checkbox
+   too"): the Account forms' "whom it is about" boxes drew as 44px framed squares above their names. */
+.filters input, .filters select, .fill input:not([type=checkbox]) { font-size: 16px; min-height: var(--control-h);
+  padding: 0 var(--space-2); border: 1px solid var(--border-strong); border-radius: var(--radius);
+  background: var(--bg-raised); color: var(--text); }
+.fill input:not([type=checkbox]) { width: 100%; }
+/* Whom a connection concerns (hmkit blocks/accounts.md): one row per person, the box before the name,
+   the row the 44px floor. */
+.concerns { border: 0; padding: 0; margin: 0 0 var(--space-3); min-width: 0; }
+.concerns legend { padding: 0; margin-bottom: var(--space-1); font-size: var(--text-sm); color: var(--text-muted); }
+.concerns .check { display: flex; align-items: center; gap: var(--space-2); min-height: var(--control-h); }
+.concerns .check input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); }
+
+.items, .folders, .rules, .routes, .intake, .hist { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+.items li { border-radius: var(--radius-sm); }
+.row-link { display: grid; gap: 2px; padding: var(--space-2) var(--space-3); color: inherit; text-decoration: none; min-height: var(--control-h); }
+.row-link:hover { background: var(--bg-hover); }
+.line { display: flex; gap: var(--space-2); align-items: baseline; min-width: 0; }
+.line > * { min-width: 0; }
+.line .t { flex: 1; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.line .d { color: var(--text-muted); font-size: var(--text-sm); }
+.line.sub { font-size: var(--text-sm); color: var(--text-muted); flex-wrap: wrap; }
+.line.sub .m { flex: 1 1 12rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.line.sub .c { display: flex; gap: var(--space-1); flex-wrap: wrap; }
+.chip.target { color: var(--text-muted); background: var(--bg-sunken); }
+.chip.state-failed { color: var(--danger); }
+.folders .row-link { grid-auto-flow: column; justify-content: space-between; background: var(--bg-raised);
+  border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.crumbs { margin-bottom: var(--space-3); overflow-wrap: anywhere; }
+
+.page-head { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+.detail { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+@media (max-width: 640px) { .detail { grid-template-columns: minmax(0, 1fr); } }
+.attrs { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-1) var(--space-3); margin: 0 0 var(--space-3); }
+.attrs dt { color: var(--text-faint); font-size: var(--text-sm); }
+.attrs dd { margin: 0; overflow-wrap: anywhere; }
+.fill { margin-bottom: var(--space-4); }
+.grid.two { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+
+.rules li { display: grid; gap: 2px; padding: var(--space-2) var(--space-3); background: var(--bg-raised);
+            border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.rules li.off { opacity: .6; }
+.rules .t { font-weight: 600; overflow-wrap: anywhere; }
+.rules .m { overflow-wrap: anywhere; }
+.rules .row, .confirm .row { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-top: var(--space-1); }
+.intake li { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; padding: var(--space-2) 0; }
+.intake .addbox { display: block; border-top: 1px solid var(--border); margin-top: var(--space-2); }
+.intake .addbox h3 { font-size: var(--text-md); margin: var(--space-2) 0; }
+.intake .addbox select { font-size: 16px; min-height: var(--control-h); width: 100%; }
+.light { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-sm); }
+.light::before { content: ""; width: .75em; height: .75em; border-radius: 50%; border: 2px solid currentColor; }
+.light.good { color: var(--success); } .light.good::before { background: currentColor; }
+.light.fair { color: var(--warning); }
+.light.bad { color: var(--danger); } .light.bad::before { background: currentColor; }
+.hist li { font-size: var(--text-sm); overflow-wrap: anywhere; }
+.fold-body .row, p.row { display: flex; gap: var(--space-2); flex-wrap: wrap; margin: var(--space-1) 0; }
+.fold-body .row input { flex: 1 1 12rem; font-size: 16px; min-height: var(--control-h); padding: 0 var(--space-2); }
+
+/* A new folder's description (notes.py): the card's heading starts at its edge, the box shows it whole. */
+.note > h2:first-child { margin-top: 0; }
+.note textarea { width: 100%; margin-bottom: var(--space-2); }
+
+/* The `i` beside a heading (web.info): an instruction a person opens when they need it. The circle
+   sits inline after the title; the opened paragraph is a card below the line, so the circle does not
+   move and the page under it does not jump. */
+.info { position: relative; }
+.headline { position: relative; }
+.headline .info { position: static; }
+.headline { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-5) 0 var(--space-2); }
+.headline > :is(h1, h2, h3) { margin: 0; }
+.note .headline:first-child { margin-top: 0; }
+.info > summary { list-style: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 1.5em; height: 1.5em; border-radius: 50%; border: 1px solid var(--border-strong); color: var(--text-muted);
+  font-size: var(--text-sm); font-style: italic; font-weight: 600; line-height: 1; cursor: pointer; user-select: none; }
+.info > summary::-webkit-details-marker { display: none; }
+.info:not([open]) > p { display: none; }   /* WebKit laid the closed paragraph out and the page scrolled sideways */
+.info > summary:hover, .info[open] > summary { background: var(--accent-quiet); color: var(--text); }
+.info > p { position: absolute; z-index: 2; left: 0; top: 100%; margin: var(--space-1) 0 0; max-width: min(28rem, calc(100vw - 4 * var(--space-4)));
+  width: max-content; padding: var(--space-2) var(--space-3); background: var(--bg-raised); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow-1); font-size: var(--text-sm); color: var(--text-muted); }
+
+/* The menu on files and folders (0.20.0): app.js places it at the pointer. */
+.ctxmenu { position: fixed; z-index: 60; min-width: 11rem; padding: var(--space-1); display: grid;
+  background: var(--bg-raised); border: 1px solid var(--border-strong); border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgb(0 0 0 / .25); }
+.ctxmenu button { text-align: left; justify-content: flex-start; display: flex; align-items: center; font: inherit; color: var(--text); background: none; border: 0;
+  border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); min-height: 40px; cursor: pointer; }
+.ctxmenu button:hover, .ctxmenu button:focus-visible { background: var(--bg-hover); outline: none; }
+.ctxmenu button.danger { color: var(--danger); }
+/* A long press opens the menu, not the phone's own link preview. */
+.js [data-item], .js [data-path], .js .node { -webkit-touch-callout: none; }
+/* After a save the page returns to where it was, so the message floats into view for a while. */
+.msg.float { position: fixed; z-index: 70; left: 50%; bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+  transform: translateX(-50%); max-width: calc(100vw - 32px); box-shadow: 0 8px 24px rgb(0 0 0 / .25);
+  border: 1px solid var(--border-strong); }
+/* Dialogs had the browser's own look (a thick light frame, no dimming): the theme's instead. */
+dialog.confirm { border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--bg-raised);
+  color: var(--text); padding: var(--space-4); width: min(28rem, calc(100vw - 32px)); box-shadow: 0 12px 32px rgb(0 0 0 / .3); }
+dialog.confirm::backdrop { background: rgb(0 0 0 / .45); }
+dialog.confirm p { margin-top: 0; overflow-wrap: anywhere; }
+dialog.confirm input { width: 100%; margin-bottom: var(--space-2); }
+
+/* Operations (docs/user.md, "Operations"): the board. Columns of rows; the kit's board.css and board.js
+   (hmkit blocks/ui.md "The mapping board") draw the wires, the dots, the lit link and the link menu, and are
+   not restyled here: this file only lays the rows out. The columns sit above the wires' SVG, so a link
+   crossing a column passes under its rows. */
+main:has(.ops) { max-width: 1320px; }
+.js .nojs { display: none !important; }
+.board { gap: var(--space-3) 56px; align-items: start; margin: var(--space-2) 0;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.7fr) minmax(0, .8fr); }
+.board.has-old { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) minmax(0, 1.7fr) minmax(0, .8fr); }
+.board > .nojs { grid-column: 1 / -1; }
+.col { position: relative; z-index: 1; min-width: 0; }
+.colhead { display: flex; gap: var(--space-2); align-items: baseline; justify-content: space-between; font-size: var(--text-sm);
+  color: var(--text-muted); margin: 0 0 var(--space-2); font-weight: 600; flex-wrap: wrap; }
+.colhead .btn-link { font-weight: 400; }
+.nodes, .nodes .kids { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+.nodes .kids { --kid-indent: var(--space-4); margin: var(--space-1) 0 0 var(--kid-indent); }
+.grp { display: grid; gap: var(--space-1); }
+/* Rows and the folder blocks are see-through ("fields shall be a bit transparent,
+   so user could follow links"): a wire crossing the Folder column runs under the boxes, and opaque
+   ones cut it into pieces that could not be followed. Text stays on a light veil, still readable. */
+.node { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 2px var(--space-1); min-height: 40px;
+  padding: var(--space-1) var(--space-2); background: color-mix(in srgb, var(--bg-raised) 62%, transparent);
+  border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.node .t { flex: 1 1 6rem; min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.node .num { color: var(--text-faint); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.node.files { border-style: dashed; }
+.node.files .t { font-weight: 400; color: var(--text-muted); }
+/* The kinds suggested for an app and not routed: a hint, dashed and quiet, with no link of their own (docs/user.md, "Operations"). */
+.node.suggest { border-style: dashed; }   /* an app nobody routed to yet: offered, not in use */
+.node.suggest .t { font-weight: 400; color: var(--text-muted); }
+.node .faint.suggest { font-style: italic; border: 1px dashed var(--border); border-radius: var(--radius-sm); padding: 0 var(--space-1); }
+/* A folder, its sub-folder paths and its sub folders are one block: the name on
+   the left, each path on the right (one row each), the sub folders below, all in one frame. */
+.c-folder .nodes > .grp[data-area] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--space-1);
+  padding: var(--space-1); border: 1px solid var(--border-strong); border-radius: var(--radius);
+  background: color-mix(in srgb, var(--bg-sunken) 45%, transparent); }
+.c-folder .grp[data-area] > .node.area { grid-column: 1; align-self: stretch; }
+.c-folder .grp[data-area].solo > .node.area { grid-column: 1 / -1; }
+.c-folder .grp[data-area] > .paths { grid-column: 2; display: grid; gap: var(--space-1); min-width: 0; }
+.c-folder .paths > .node.tpl { margin-left: 0; justify-content: flex-end; }
+.c-folder .paths > .node.tpl > .t { display: none; }   /* empty: the folder's name is on the left */
+.c-folder .paths > .node.tpl > .labels { flex: 1 1 auto; justify-content: flex-end; }
+.c-folder .grp[data-area] > .kids { --kid-indent: var(--space-3); grid-column: 1 / -1; margin: 0 0 0 var(--kid-indent); }
+.node.tpl { margin-left: var(--space-4); border-style: dashed; }
+.node.tpl .t { flex: 0 0 0; }
+.node .faint { flex: 1 1 100%; }
+.node input:not([type=checkbox]), .node select { font-size: 16px; min-height: 36px; min-width: 0; flex: 1 1 100%; }
+.node .nojs { display: contents; }
+.c-folder .node .t { flex: 1 1 35%; }
+.c-folder .node .labels { flex: 1 1 50%; }
+.c-folder .colhead span:last-child { flex: 0 1 50%; }
+.keep { font-size: var(--text-sm); }
+.node[data-accept] { padding-right: 32px; }   /* room for the kit's dot, which sits on the row's edge */
+/* A row's links as text: the kit shows it where it hides the wires (a phone). */
+.node .rb-to { flex: 1 1 100%; }
+html:not(.rb-js) .rb-knob { display: none; }   /* a dot is for the script: without it the Save button is the way */
+.grip { display: none; }
+.js .grip { display: block; flex: none; width: 14px; height: 22px; cursor: grab;
+  background: radial-gradient(circle, var(--text-faint) 1.5px, transparent 2px) 1px 2px / 6px 6px; }
+.node .fold { display: none; }
+.js .node .fold { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex: none;
+  border: 0; border-radius: var(--radius-sm); background: none; cursor: pointer; padding: 0; }
+.js .node .fold[hidden] { display: none; }
+.js .node .fold:hover { background: var(--bg-hover); }
+.js .node .fold::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--text-faint);
+  border-bottom: 2px solid var(--text-faint); transform: translateY(-2px) rotate(45deg); transition: transform var(--transition); }
+.js .grp.open > .node > .fold::after { transform: translateY(2px) rotate(225deg); }
+/* A folded group is not display:none: the kit draws a wire to a row by where the row is, and a row that is
+   not laid out has no place. Its rows are stacked at the group's foot instead, so a wire to a folded
+   folder ends under its parent. */
+.js .grp:not(.open) > .kids { position: relative; height: 0; margin: 0; overflow: hidden; visibility: hidden; }
+.js .grp:not(.open) > .kids .node { position: absolute; top: calc(-40px - var(--space-1)); left: calc(-1 * var(--kid-indent, 16px)); right: 0; }
+.js .node { user-select: none; -webkit-user-select: none; }
+.node.merge { outline: 3px solid var(--accent); outline-offset: 2px; background: var(--accent-quiet); }
+.node.lifted { z-index: 40; box-shadow: var(--shadow-2); pointer-events: none; position: relative; }
+.grp.moving { transition: transform 150ms ease; }
+.newarea { margin-top: var(--space-2); }
+/* The sub-folder path as label blocks: a field coloured by what it is, a folder name plain. */
+.labels { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-width: 0; }
+.lab { display: inline-flex; align-items: center; min-height: 28px; padding: 0 var(--space-2); border-radius: 999px;
+  font-size: var(--text-sm); background: var(--bg-sunken); border: 1px solid var(--border); overflow-wrap: anywhere; }
+.js .labels:not([data-fixed]) .lab { cursor: grab; touch-action: none; }
+.lab + .lab::before { content: ""; }
+.lab.f-sender { background: var(--tint-a); border-color: var(--tone-a); }
+.lab.f-person { background: var(--tint-c); border-color: var(--tone-c); }
+.lab.f-year { background: var(--tint-d); border-color: var(--tone-d); }
+.lab.lifted { box-shadow: var(--shadow-2); }
+.labin { flex: 1 1 5rem; width: 5rem; min-width: 0; height: 28px; min-height: 28px !important; padding: 0 var(--space-2);
+  border: 1px dashed var(--border-strong); border-radius: 999px; background: transparent; color: var(--text); font-size: 16px; }
+.js .node .labin { flex: 1 1 5rem; }
+.labin:not(:focus):placeholder-shown { opacity: .7; }
+.vectors { margin-top: var(--space-3); }
+.inline { display: inline-flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; margin: var(--space-1) 0; }
+/* Details: a panel from the right. */
+.sheet { position: fixed; z-index: 55; top: 0; right: 0; bottom: 0; width: min(26rem, 100vw); overflow-y: auto;
+  padding: max(var(--space-4), var(--safe-t)) max(var(--space-4), var(--safe-r)) var(--space-4) var(--space-4);
+  background: var(--bg-raised); border-left: 1px solid var(--border-strong); box-shadow: var(--shadow-2); }
+.sheet .head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.sheet h2 { margin: 0; overflow-wrap: anywhere; }
+.sheet textarea { width: 100%; min-height: 10rem; font-size: 16px; margin: var(--space-2) 0; }
+/* Phone: the board keeps its columns and wires at a landscape width and pans sideways inside its own
+   frame; the page itself never scrolls sideways. One stacked column drew every wire down the whole page. */
+@media (max-width: 760px) {
+  .board-pan { overflow-x: auto; overscroll-behavior-x: contain; margin: 0 calc(-1 * var(--space-4));
+    padding: 0 var(--space-4); }
+  .board { min-width: 600px; gap: var(--space-3) 36px; }
+  .board.has-old { min-width: 760px; }
+  .nodes .kids { --kid-indent: var(--space-2); margin-left: var(--kid-indent); }
+  .node.tpl { margin-left: var(--space-2); }
+  .c-folder .node .labels { flex-basis: 100%; }
+}
+form.row { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; margin: var(--space-2) 0; }
+
+/* The Persons fold under the board (web._persons_html): a name to edit, its binding and count, then the
+   buttons; each row wraps, so nothing is wider than a phone's screen. */
+.persons { list-style: none; margin: 0; padding: 0; }
+.person { padding: var(--space-2) 0; border-top: 1px solid var(--border); }
+.person .pname, .person .pacts, .person .pick { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.person .pname input { flex: 1 1 12rem; min-width: 0; font-size: 16px; min-height: var(--control-h); padding: 0 var(--space-2); }
+.person .pacts { margin-top: var(--space-1); }
+.person .pick select { font-size: 16px; min-height: var(--control-h); max-width: 100%; }
+.person.ignored .pname input { text-decoration: line-through; }
+
+/* The migration banner above the board (web._migration_banner): full width, Start or Resume beside Restart
+   in one row, the restart choice folded behind its button; the texts wrap, so a phone shows all of it. */
+.migbanner { background: var(--bg-raised); border: 2px solid var(--warning); border-radius: var(--radius);
+             padding: var(--space-3); margin: 0 0 var(--space-3); }
+.migbanner h2 { margin: 0 0 var(--space-2); }
+.migbanner p { margin: 0 0 var(--space-2); overflow-wrap: anywhere; }
+.migbanner progress { display: block; inline-size: 100%; margin: 0 0 var(--space-2); accent-color: var(--accent); }
+.migbanner .mig-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-2); }
+.migbanner .mig-actions > form { margin: 0; }
+.migbanner .restart[open] { flex-basis: 100%; }
+.migbanner .restart > summary { display: inline-flex; align-items: center; cursor: pointer; list-style: none; }
+.migbanner .restart > summary::-webkit-details-marker { display: none; }
+.migbanner .restart form { display: grid; gap: var(--space-2); margin-top: var(--space-2); }
+.migbanner .restart label { display: flex; gap: var(--space-2); align-items: flex-start; overflow-wrap: anywhere; }
+
+/* --- Folders, Newest, Review, a search: one kind of row. The bars are the kit's (bars.css). */
+.docs, .asks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.docs .row-link, .asks .row-link { display: flex; align-items: center; gap: var(--space-3); min-height: 56px; padding: var(--space-2);
+  border-radius: var(--radius); color: var(--text); }
+.docs .ico, .asks .ico { flex: none; width: 28px; height: 28px; color: var(--text-muted); }
+.docs .w, .asks .w { display: grid; min-width: 0; }
+.docs .t, .asks .t { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.docs .m, .asks .m { color: var(--text-muted); font-size: var(--text-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.docs [aria-current=page], .docs li.open > .row-link { background: var(--bg-hover); }
+.docs li.sel > .row-link { background: var(--accent-quiet); box-shadow: inset 0 0 0 2px var(--accent); }
+.selecting .docs li:not([data-id]) { opacity: .45; }
+.group { font-size: var(--text-md); margin: var(--space-4) 0 var(--space-1); padding: 0 var(--space-2); }
+.inside-text .m { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.siblings { display: none; }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.nothing { text-align: center; padding: 18vh var(--space-4) 0; color: var(--text-muted); }
+.nothing h2 { color: var(--text); font-size: var(--text-lg); margin: 0 0 var(--space-2); }
+.asks { gap: var(--space-3); margin-bottom: var(--space-3); }
+.ask { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-3); }
+.ask .row-link { padding: 0 0 var(--space-2); min-height: 0; }
+.ask label.t { display: flex; align-items: center; gap: var(--space-2); white-space: normal; margin-bottom: var(--space-2); }
+.ask textarea { width: 100%; font: inherit; font-size: 16px; padding: var(--space-2); margin-bottom: var(--space-2); border: 1px solid var(--border-strong);
+  border-radius: var(--radius); background: var(--bg); color: var(--text); }
+.paper { display: block; margin-bottom: var(--space-3); }
+.paper img { display: block; width: 100%; max-height: 70vh; object-fit: contain; object-position: top; background: var(--bg-sunken); border-radius: var(--radius); }
+.detail h2:first-child { margin-top: 0; }
+.pane { display: none; }
+
+/* A wide window: the folders beside this one, the documents, and the document (app.js). */
+@media (min-width: 1000px) {
+  main.wide, main:has(.siblings) { max-width: 1240px; }
+  main:has(.siblings) [data-counted] { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+  .siblings { display: block; position: sticky; top: calc(var(--toph, 57px) + var(--space-4)); max-height: calc(100vh - var(--toph, 57px) - 2 * var(--space-4)); overflow: auto; }
+  body.beside main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); column-gap: var(--space-5); align-items: start; }
+  body.beside main > .msg { grid-column: 1 / -1; }
+  body.beside .pane { display: block; position: sticky; top: calc(var(--toph, 57px) + var(--space-4)); max-height: calc(100vh - var(--toph, 57px) - 2 * var(--space-4));
+    overflow: auto; padding: var(--space-4); background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); outline: none; }
+  .pane > h2:first-child { margin-top: 0; overflow-wrap: anywhere; }
+  .pane .detail { grid-template-columns: minmax(0, 1fr); }
+  .pane .paper img { max-height: 40vh; }
+}
