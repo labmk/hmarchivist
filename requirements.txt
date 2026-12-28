@@ -1,0 +1,27 @@
+fastapi==0.141.1
+starlette==1.6.0
+uvicorn==0.53.0
+cryptography==44.0.3
+python-multipart==0.0.20
+pypdf==5.4.0
+pypdfium2==4.30.1
+pillow==11.2.1
+# The mail server a printer sends to (hmarchivist/smtpd.py), with the two packages it needs, named by hand like
+# the rest: a range would resolve to whatever PyPI serves on build day.
+aiosmtpd==1.4.6
+atpublic==9.0.0
+attrs==26.1.0
+# OCR (hmarchivist/ocr.py): RapidOCR's dependencies, named by hand because rapidocr itself is
+# installed with --no-deps in the Dockerfile: it requires opencv_python, which links libGL, and the
+# slim image has none; the headless build is the same API. The versions hmedia runs (6.05.0).
+onnxruntime==1.32.0
+numpy==2.4.6
+opencv-python-headless==5.0.0.93
+pyclipper==1.4.0
+shapely==2.2.0
+omegaconf==2.4.0
+colorlog==6.12.0
+tqdm==4.70.1
+six==1.17.0
+PyYAML==6.0.3
+requests==2.34.2

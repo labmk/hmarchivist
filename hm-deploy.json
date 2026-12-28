@@ -1,0 +1,21 @@
+{
+  "contract": "1.4",
+  "name": "hmarchivist",
+  "port": 8000,
+  "health": "/healthz",
+  "env": {"HMARCHIVIST_DATA": "/data", "HMARCHIVIST_ARCHIVE": "/archive", "HMARCHIVIST_TELEGRAM_POLLER": "external",
+          "HMARCHIVIST_SMTP_PORT": "2525"},
+  "secrets": [{"name": "HMARCHIVIST_SEAL_KEY", "generate": true, "help": "Seals the mailbox passwords and the bot token the admin enters in Plugins."},
+              {"name": "HMARCHIVIST_TELEGRAM_TOKEN", "optional": true,
+               "help": "The bot that receives documents (BotFather). A token the admin stores in HMC under Plugins, Telegram wins. Use a bot nothing else polls."}],
+  "volumes": [{"name": "data", "mount": "/data"}, {"name": "archive", "mount": "/archive"}],
+  "readonly_root": true,
+  "tmpfs": [{"mount": "/tmp", "size_mb": 128}],
+  "limits": {"memory": "1536Mi", "cpu": "1000m"},
+  "run_as": 10152,
+  "probe": {"exec": ["python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000{base}/healthz', timeout=5).status == 200 else 1)"],
+            "initial_delay": 10, "period": 30, "timeout": 10, "failures": 3},
+  "sidecars": [{"name": "poller", "command": ["python", "-m", "hmarchivist.poller"],
+                "probe": {"exec": ["python", "-m", "hmarchivist.poller", "--alive"],
+                          "initial_delay": 60, "period": 60, "timeout": 10, "failures": 3}}]
+}

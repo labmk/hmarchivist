@@ -1,0 +1,6 @@
+# vendor/ is in the context since 0.05.0: the Dockerfile copies hmcontract.py from it, and nothing else of it.
+tests/
+docs/
+.forgejo/
+.git/
+**/__pycache__
