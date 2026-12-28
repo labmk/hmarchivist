@@ -226,8 +226,8 @@ AGREE = 2   # a person's placements of one sender for one person, in one folder,
 def learn(conn: sqlite3.Connection, iid: int, who: str) -> sqlite3.Row | None:
     """One placement model (docs/architecture.md, "Learning"): the last AGREE examples of this item's
     sender for its person, when they name one folder, make or move the learned rule for that sender and
-    person. One move is not enough: a Siemens letter moved once to Work/Helena made a rule that pulled
-    all 185 of them out of Work/Mikolas/Siemens AG (2026-11-28). A rule added by hand is never changed."""
+    person. One move is not enough: a letter moved once to another person's folder made a rule that
+    pulled every other letter of that sender there. A rule added by hand is never changed."""
     r = item(conn, iid)
     k, person = filing.key(r["counterparty"]), r["person"] or ""
     if not k:

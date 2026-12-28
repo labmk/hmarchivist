@@ -631,7 +631,7 @@ def _widen_via(conn: sqlite3.Connection) -> None:
 
 def _narrow_learned_rules(conn: sqlite3.Connection) -> None:
     """0.15.0: a rule learned from one move was keyed by the sender alone, so one
-    Siemens letter moved to Work/Helena pulled all 185 in Work/Mikolas/Siemens AG after it. Every
+    letter moved to another person's folder pulled every other letter of that sender after it. Every
     document a person placed becomes an example; each learned rule takes the person of the documents
     of its sender in its folder, and one that no two of them back is paused, for a person to use
     again or for two consistent moves to make again."""
