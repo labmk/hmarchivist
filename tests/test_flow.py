@@ -117,8 +117,8 @@ def test_backend_none_files_by_original_name(client):
 
 
 def test_two_moves_make_a_rule_and_the_rule_beats_the_model(arch):
-    # 0.15.0: one move made a rule keyed by the sender alone; a Siemens letter moved once to
-    # Work/Helena then pulled all 185 others after it. Now two moves of one sender, for one person.
+    # 0.15.0: one move made a rule keyed by the sender alone; a letter moved once to
+    # another person's folder then pulled every other after it. Now two moves of one sender, for one person.
     store.set_route(arch.conn, "insurance", "hmfin")
 
     def move_next(subject, date):

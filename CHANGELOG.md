@@ -2,6 +2,10 @@
 
 One section per release, newest first; majors 1 and 0 are in the `the archive` repo.
 
+## Neutral examples (2.35.6)
+
+- Comments explain the filing rules with neutral examples.
+
 ## What others can do (2.35.5)
 
 - `CONTRIBUTING.md` says what anyone can do with the project and how a change gets in.

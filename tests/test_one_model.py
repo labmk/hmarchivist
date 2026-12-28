@@ -13,7 +13,7 @@ A = auth("anna")
 
 
 def test_one_move_proposes_no_rule_and_moves_nothing_after_it(fresh):  # noqa: F811
-    # The Siemens case (2026-11-28): one letter moved to another person's folder pulled every other.
+    # One letter moved to another person's folder pulled every other.
     a = send(fresh, fake.letter("Beispiel Werk AG", "Lohn Januar", "2026-01-28", "x", kind="payslip"))
     b = send(fresh, fake.letter("Beispiel Werk AG", "Lohn Februar", "2026-02-28", "x", kind="payslip"))
     (fresh.root / "Work" / "Ben").mkdir(parents=True)
