@@ -6,7 +6,7 @@ read, named and filed into one folder tree, and found again by search.
 It is for a household that runs HMC. Filing is automatic. A person can correct it, and a move made by
 hand becomes a rule for the next document from that sender.
 
-![Newest list of the archive: five invented documents, each with the folder it was filed into](docs/images/main.png)
+![Newest list of the archive: invented documents, each with the folder it was filed into](docs/images/main.png)
 
 ## What you get
 

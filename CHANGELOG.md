@@ -2,6 +2,10 @@
 
 One section per release, newest first; majors 1 and 0 are in the `the archive` repo.
 
+## Invented English document examples (2.35.7)
+
+- The README shows fictional documents and their folders, with a reproducible local fixture.
+
 ## Neutral examples (2.35.6)
 
 - Comments explain the filing rules with neutral examples.
