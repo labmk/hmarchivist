@@ -2,6 +2,10 @@
 
 One section per release, newest first; majors 1 and 0 are in the `the archive` repo.
 
+## Documentation (2.35.8)
+
+- Find upload, search, filing and import configuration instructions by task.
+
 ## Invented English document examples (2.35.7)
 
 - The README shows fictional documents and their folders, with a reproducible local fixture.

@@ -1,27 +1,17 @@
 # Using HMArchive
 
-HMArchive files your household's papers for you. You send a document in; it reads it, names it and
-puts it in a folder. This page is for everyday use. Setting up the ways in is in
-[admin.md](admin.md); words and limits are in [reference.md](reference.md).
+## Upload a document
 
-HMArchive runs under HMC, the control panel your household's server uses. Sign in through HMC.
+1. Open HMArchive in HMC. Under **Tools**, choose **Upload a document**.
+2. Select a PDF, JPEG or PNG, or use your phone’s camera to scan a page.
+3. Open **Newest** to find the document. Uploading the same file again won’t create another copy.
 
-## Send a document in
+In the mobile app, **Add a document** queues uploads if you’re offline.
+**Scan to the archive** on the home screen combines multiple pages into one PDF.
+You can also upload through HMC.
 
-Pick the way that suits the paper in your hand. The same file sent twice is one document.
-
-1. **On the web**: press **Upload a document**, first in **Tools**. Choose a PDF, a JPEG or a PNG.
-   On a phone it offers the camera's scan.
-2. **In the HM phone app**: choose **Add a document**. With no connection it waits on the phone and
-   is sent when the connection returns.
-3. **In HMC**: use its upload point, or the Home Screen scan **Scan to the archive** on the phone.
-   The scan sends the pages as one PDF.
-
-The new document is listed in **Newest**. The limits on size and type are in
-[reference.md](reference.md).
-
-Telegram, mail, a printer's scan and a network folder are also ways in. Your administrator sets
-them up once; see [admin.md](admin.md).
+See [file types and limits](reference.md) or [configure imports](admin.md) from Telegram,
+email, a scanner or a network folder.
 
 ## Send a document by Telegram
 
@@ -37,7 +27,7 @@ Documents sent to the bot pass through Telegram's servers. Keep identity documen
 card, residence permit) out of it. Photos are recompressed there: send a document as a file when
 the detail matters.
 
-## Look through the archive
+## Navigate the archive
 
 The archive has these lists. Open one from the menu.
 
@@ -66,27 +56,24 @@ is found whether you type it in one piece or in blocks of four.
 
 HMC's own search box finds documents too, and so does **File content** on HMC's Routing Activity.
 
-## Answer Review
+## Review filing suggestions
 
-**Review** lists what the archive was not sure about. The number on the section says how many wait.
+Open **Review** to see documents HMArchive could not read or file confidently.
+The number beside **Review** shows how many decisions are waiting.
 
-1. Open **Review**.
-2. For a document without a folder, press the button with the likeliest folder. Or move it
-   yourself (see "Move a document").
-3. For a new folder whose description waits, accept the description or edit it. The model wrote it.
-   While the folder is young, documents carrying its words go there.
+1. For an unfiled document, select the suggested folder or [move it yourself](#move-a-document).
+2. For a new folder, check the suggested description and edit it if needed.
+   HMArchive uses those keywords to classify documents while the folder is new.
 
-Review also lists a document the archive could not read.
+### How filing rules work
 
-An answer teaches the archive: the sender's next document goes the same way.
+When you choose a folder for a sender, HMArchive uses that choice for future documents
+from the same sender. Moving a file on a synced device also updates this rule.
 
 ## Move a document
 
 1. Open the document, or mark several with **Select**.
 2. Choose another folder.
-
-The sender's next document goes to that folder too. Moving a file on any synced device counts the
-same as moving it in the app.
 
 In the phone app you also search, move, rename and delete documents. That needs a connection. The
 household's rules stay on the phone: you can read and change them without one.
@@ -147,5 +134,5 @@ were filed. Document names are hidden on a lock screen and never shown on a TV.
 
 ## Open your account
 
-**Account** links to your HMC account and says where the ways in are set up. Telegram and mailboxes
+**Account** links to your HMC account and says where to configure imports. Telegram and mailboxes
 are not set up per person.
