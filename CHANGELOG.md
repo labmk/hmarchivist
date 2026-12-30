@@ -2,6 +2,10 @@
 
 One section per release, newest first; majors 1 and 0 are in the `the archive` repo.
 
+## Documentation (2.35.9)
+
+- Summarize how intake, filing and migration work and move client and testing details to the developer guide.
+
 ## Documentation (2.35.8)
 
 - Find upload, search, filing and import configuration instructions by task.
