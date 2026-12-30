@@ -14,7 +14,7 @@ Words, limits and rules. Tasks are in [user.md](user.md) and [admin.md](admin.md
 | Review | The list of what the archive was not sure about. |
 | Unsorted folder | Where a document goes when nothing else fits. It stands apart, under **Not in a folder**. |
 | Old folders | Everything in the archive outside the new layout's folder. |
-| Plugins | The admin page in HMC for the ways in. |
+| Plugins | The admin page in HMC for import sources. |
 | Operations | The board, in **Tools**, for kinds, folders and copies to other apps. |
 | Migration | Moving an old folder tree into a new layout. |
 | Other folder | A folder called Other (any case, at any depth) in an old tree. It is copied as it is into the new layout's Other folder, keeping the folders below it, without being read and without a person. |

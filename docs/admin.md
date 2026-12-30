@@ -1,20 +1,19 @@
 # Administering HMArchive
 
-For the household's administrator. Everyday use is in [user.md](user.md); words, limits and rules
-are in [reference.md](reference.md). Running the server side is in [operations.md](operations.md).
+## Configure document imports
 
-**Plugins** is the page where you set up the ways in. In HMC open **Apps**, **HMArchive**,
-**Plugins**. **Operations**, in **Tools** of the app, is the board where you set where documents go.
-Telegram, the mailboxes, the mail server and the network folder belong to the household, not to a
-person: you set them up once.
+Open **Apps › HMArchive › Plugins** in HMC to configure Telegram, mailboxes, the mail server
+and the network folder for the household. Select the people each source covers, including
+children without accounts. Leave the selection empty to include everyone.
 
-Whom a way in's documents concern is the people ticked among the household, a child who does not
-sign in included. None ticked is everyone.
+To change filing destinations, open **Tools › Operations** in HMArchive.
+See the [user guide](user.md), [reference](reference.md) and [server operations](operations.md)
+for everyday tasks, limits and maintenance.
 
-## Check the ways in
+## Check import sources
 
-**State**, on Plugins, shows each way in. **Look at the folder tree now** picks up files moved or
-added by hand or by sync.
+Open **State** under **Plugins** to check each source. Choose **Look at the folder tree now**
+to detect files added or moved manually or by a sync service.
 
 ## Set up Telegram
 
@@ -264,7 +263,7 @@ itself starts from fixed areas. You reshape it by renaming or dragging folders a
 ## Settings HMC holds
 
 The layout, the migration, filing again, the scan interval and the unsorted folder are in HMC,
-under **Apps**, **HMArchive**. The ways in are under **Plugins**, above.
+under **Apps**, **HMArchive**. Import sources are under **Plugins**, above.
 
 - **File again** has **Check**, **Move all** and **Discard** the proposals above the list of
   proposed moves, and **Move** on each one.
